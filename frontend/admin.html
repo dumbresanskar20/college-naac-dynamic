@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admin Dashboard | Your College Name</title>
+    <meta name="description" content="Role-based Admin Dashboard for Your College Name NAAC & IQAC Portal.">
+    <link rel="icon" type="image/png" href="assets/demo-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        html, body { overflow-x: hidden !important; max-width: 100vw !important; }
+        .dashboard-layout { grid-template-columns: 285px 1fr; max-width: 1520px; }
+        .dashboard-sidebar { max-height: calc(100vh - 64px); overflow-y: auto; position: sticky; top: 64px; padding: 1rem 0.75rem; }
+        .sidebar-item button { padding: 0.55rem 0.75rem; font-size: 0.84rem; }
+        .admin-sort-th { cursor: pointer; user-select: none; }
+        .admin-sort-th:hover { background: #eff6ff; color: var(--primary); }
+        @media screen and (max-width: 1024px) {
+            .dashboard-layout { display: block !important; min-height: unset !important; }
+            .dashboard-sidebar { position: static !important; max-height: 360px !important; width: 100% !important; border-right: none !important; border-bottom: 2px solid #e2e8f0 !important; padding: 0.65rem !important; }
+            .dashboard-main { display: block !important; width: 100% !important; padding: 0.85rem !important; }
+        }
+    </style>
+</head>
+<body class="admin-dashboard-body">
+
+    <!-- Top Navigation Bar -->
+    <nav class="dashboard-nav">
+        <div class="dashboard-nav-container">
+            <a href="index.html" class="dashboard-brand">
+                <img src="assets/demo-logo.png" alt="Your College Name Emblem">
+                <span>Your College Name — Admin Portal</span>
+            </a>
+            <div class="dashboard-nav-right">
+                <div class="system-health-pill" id="systemHealthPill">
+                    <span class="dot"></span>
+                    <span id="systemHealthText">Checking Backend...</span>
+                </div>
+                <a href="index.html" class="btn-primary-action nav-visit-btn" style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);color:white;text-decoration:none;">
+                    <i class="fa-solid fa-globe"></i><span> Visit Website</span>
+                </a>
+                <div class="admin-topbar-user">
+                    <a href="#" class="admin-login-btn" id="adminLoginBtn"><i class="fa-solid fa-user-lock"></i><span> Admin Login</span></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Collapsible Role-Aware Sidebar (Section 36 Categories) -->
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+            <a href="index.html" style="display:flex;align-items:center;gap:8px;color:#1d4ed8;font-size:0.84rem;font-weight:600;text-decoration:none;margin-bottom:0.85rem;padding:0.55rem 0.75rem;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;">
+                <i class="fa-solid fa-arrow-left"></i> Return to College Website
+            </a>
+
+            <div class="sidebar-group" data-group="overview">
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button class="active" data-module="dashboard"><span class="nav-label"><i class="fa-solid fa-gauge-high nav-icon"></i> Dashboard Overview</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="website">
+                <button type="button" class="sidebar-group-header"><span>Website Content</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="banners"><span class="nav-label"><i class="fa-solid fa-panorama nav-icon"></i> Homepage Banners</span><span class="nav-badge" id="badge-banners">-</span></button></li>
+                    <li class="sidebar-item"><button data-module="announcements"><span class="nav-label"><i class="fa-solid fa-bullhorn nav-icon"></i> Announcements</span><span class="nav-badge" id="badge-announcements">-</span></button></li>
+                    <li class="sidebar-item"><button data-module="ticker"><span class="nav-label"><i class="fa-solid fa-bolt nav-icon"></i> News Ticker</span><span class="nav-badge" id="badge-ticker">-</span></button></li>
+                    <li class="sidebar-item"><button data-module="events"><span class="nav-label"><i class="fa-solid fa-calendar-days nav-icon"></i> Upcoming Events</span><span class="nav-badge" id="badge-events">-</span></button></li>
+                    <li class="sidebar-item"><button data-module="principalMessages"><span class="nav-label"><i class="fa-solid fa-user-tie nav-icon"></i> Principal's Message</span></button></li>
+                    <li class="sidebar-item"><button data-module="governingBody"><span class="nav-label"><i class="fa-solid fa-people-group nav-icon"></i> Management &amp; Council</span></button></li>
+                    <li class="sidebar-item"><button data-module="milestones"><span class="nav-label"><i class="fa-solid fa-landmark nav-icon"></i> College Milestones</span></button></li>
+                    <li class="sidebar-item"><button data-module="circulars"><span class="nav-label"><i class="fa-solid fa-scroll nav-icon"></i> Circulars</span></button></li>
+                    <li class="sidebar-item"><button data-module="holidays"><span class="nav-label"><i class="fa-solid fa-sun nav-icon"></i> Holidays</span></button></li>
+                    <li class="sidebar-item"><button data-module="gallery"><span class="nav-label"><i class="fa-solid fa-images nav-icon"></i> Gallery</span><span class="nav-badge" id="badge-gallery">-</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="academics">
+                <button type="button" class="sidebar-group-header"><span>Academic Management</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="departments"><span class="nav-label"><i class="fa-solid fa-building-columns nav-icon"></i> Departments</span></button></li>
+                    <li class="sidebar-item"><button data-module="programmes"><span class="nav-label"><i class="fa-solid fa-graduation-cap nav-icon"></i> Programmes (UG/PG)</span></button></li>
+                    <li class="sidebar-item"><button data-module="academicYears"><span class="nav-label"><i class="fa-solid fa-calendar nav-icon"></i> Academic Years</span></button></li>
+                    <li class="sidebar-item"><button data-module="semesters"><span class="nav-label"><i class="fa-solid fa-layer-group nav-icon"></i> Semesters</span></button></li>
+                    <li class="sidebar-item"><button data-module="faculty"><span class="nav-label"><i class="fa-solid fa-chalkboard-user nav-icon"></i> Faculty &amp; Staff</span></button></li>
+                    <li class="sidebar-item"><button data-module="syllabus"><span class="nav-label"><i class="fa-solid fa-book nav-icon"></i> Syllabus</span></button></li>
+                    <li class="sidebar-item"><button data-module="timetables"><span class="nav-label"><i class="fa-solid fa-table nav-icon"></i> Timetable</span></button></li>
+                    <li class="sidebar-item"><button data-module="academicCalendar"><span class="nav-label"><i class="fa-solid fa-calendar-check nav-icon"></i> Academic Calendar</span></button></li>
+                    <li class="sidebar-item"><button data-module="exams"><span class="nav-label"><i class="fa-solid fa-file-signature nav-icon"></i> Exam Schedules</span></button></li>
+                    <li class="sidebar-item"><button data-module="prospectus"><span class="nav-label"><i class="fa-solid fa-book-open nav-icon"></i> Prospectus &amp; Fees</span></button></li>
+                    <li class="sidebar-item"><button data-module="feeStructure"><span class="nav-label"><i class="fa-solid fa-indian-rupee-sign nav-icon"></i> Fee Structure</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="naac">
+                <button type="button" class="sidebar-group-header"><span>NAAC Management</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="naacFrameworks"><span class="nav-label"><i class="fa-solid fa-sitemap nav-icon"></i> Accreditation Frameworks</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacCycles"><span class="nav-label"><i class="fa-solid fa-rotate nav-icon"></i> Accreditation Cycles</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacCriteria"><span class="nav-label"><i class="fa-solid fa-list-ol nav-icon"></i> Criteria &amp; Attributes</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacKeyIndicators"><span class="nav-label"><i class="fa-solid fa-key nav-icon"></i> Key Indicators</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacMetrics"><span class="nav-label"><i class="fa-solid fa-table-list nav-icon"></i> Criteria &amp; Metrics</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacDocuments"><span class="nav-label"><i class="fa-solid fa-folder-open nav-icon"></i> Supporting Documents</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacReportsSsr"><span class="nav-label"><i class="fa-solid fa-file-lines nav-icon"></i> SSR</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacReportsAqar"><span class="nav-label"><i class="fa-solid fa-file-contract nav-icon"></i> AQAR</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacReportsIiqa"><span class="nav-label"><i class="fa-solid fa-building-shield nav-icon"></i> IIQA</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacReportsDvv"><span class="nav-label"><i class="fa-solid fa-check-double nav-icon"></i> DVV</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacReportsSss"><span class="nav-label"><i class="fa-solid fa-square-poll-vertical nav-icon"></i> SSS</span></button></li>
+                    <li class="sidebar-item"><button data-module="naacCertificates"><span class="nav-label"><i class="fa-solid fa-certificate nav-icon"></i> Certificates</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="iqac">
+                <button type="button" class="sidebar-group-header"><span>IQAC Management</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="iqacMembers"><span class="nav-label"><i class="fa-solid fa-users-gear nav-icon"></i> IQAC Members</span></button></li>
+                    <li class="sidebar-item"><button data-module="iqacMeetings"><span class="nav-label"><i class="fa-solid fa-handshake nav-icon"></i> Meetings</span></button></li>
+                    <li class="sidebar-item"><button data-module="iqacMinutes"><span class="nav-label"><i class="fa-solid fa-file-pen nav-icon"></i> Meeting Minutes</span></button></li>
+                    <li class="sidebar-item"><button data-module="iqacAtrs"><span class="nav-label"><i class="fa-solid fa-list-check nav-icon"></i> Action Taken Reports</span></button></li>
+                    <li class="sidebar-item"><button data-module="iqacActivities"><span class="nav-label"><i class="fa-solid fa-calendar-plus nav-icon"></i> IQAC Activities</span></button></li>
+                    <li class="sidebar-item"><button data-module="bestPractices"><span class="nav-label"><i class="fa-solid fa-star nav-icon"></i> Best Practices</span></button></li>
+                    <li class="sidebar-item"><button data-module="distinctiveness"><span class="nav-label"><i class="fa-solid fa-gem nav-icon"></i> Distinctiveness</span></button></li>
+                    <li class="sidebar-item"><button data-module="audits"><span class="nav-label"><i class="fa-solid fa-magnifying-glass-chart nav-icon"></i> Academic Audits</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="research">
+                <button type="button" class="sidebar-group-header"><span>Research Management</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="publications"><span class="nav-label"><i class="fa-solid fa-book-bookmark nav-icon"></i> Publications</span></button></li>
+                    <li class="sidebar-item"><button data-module="researchProjects"><span class="nav-label"><i class="fa-solid fa-diagram-project nav-icon"></i> Research Projects</span></button></li>
+                    <li class="sidebar-item"><button data-module="patents"><span class="nav-label"><i class="fa-solid fa-lightbulb nav-icon"></i> Patents &amp; IPR</span></button></li>
+                    <li class="sidebar-item"><button data-module="researchGrants"><span class="nav-label"><i class="fa-solid fa-coins nav-icon"></i> Research Grants</span></button></li>
+                    <li class="sidebar-item"><button data-module="researchActivities"><span class="nav-label"><i class="fa-solid fa-flask nav-icon"></i> Research Activities</span></button></li>
+                    <li class="sidebar-item"><button data-module="collaborations"><span class="nav-label"><i class="fa-solid fa-handshake-angle nav-icon"></i> Collaborations &amp; MoUs</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="placements">
+                <button type="button" class="sidebar-group-header"><span>Placement Management</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="recruiters"><span class="nav-label"><i class="fa-solid fa-building-user nav-icon"></i> Recruiters</span></button></li>
+                    <li class="sidebar-item"><button data-module="placements"><span class="nav-label"><i class="fa-solid fa-briefcase nav-icon"></i> Placement Records</span></button></li>
+                    <li class="sidebar-item"><button data-module="trainingActivities"><span class="nav-label"><i class="fa-solid fa-chalkboard nav-icon"></i> Training Activities</span></button></li>
+                    <li class="sidebar-item"><button data-module="internships"><span class="nav-label"><i class="fa-solid fa-laptop-code nav-icon"></i> Internships</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="students">
+                <button type="button" class="sidebar-group-header"><span>Student Support</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="scholarships"><span class="nav-label"><i class="fa-solid fa-award nav-icon"></i> Scholarships</span></button></li>
+                    <li class="sidebar-item"><button data-module="achievements"><span class="nav-label"><i class="fa-solid fa-trophy nav-icon"></i> Student Achievements</span></button></li>
+                    <li class="sidebar-item"><button data-module="toppers"><span class="nav-label"><i class="fa-solid fa-medal nav-icon"></i> University Toppers</span></button></li>
+                    <li class="sidebar-item"><button data-module="studentLife"><span class="nav-label"><i class="fa-solid fa-people-carry-box nav-icon"></i> NSS, NCC, Sports &amp; Cultural</span></button></li>
+                    <li class="sidebar-item"><button data-module="downloads"><span class="nav-label"><i class="fa-solid fa-file-arrow-down nav-icon"></i> Student Downloads</span></button></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-group" data-group="governance">
+                <button type="button" class="sidebar-group-header"><span>Governance, Ops &amp; Compliance</span><i class="fa-solid fa-chevron-down"></i></button>
+                <ul class="sidebar-menu">
+                    <li class="sidebar-item"><button data-module="committees"><span class="nav-label"><i class="fa-solid fa-gavel nav-icon"></i> Committees &amp; Cells</span></button></li>
+                    <li class="sidebar-item"><button data-module="committeeMembers"><span class="nav-label"><i class="fa-solid fa-user-check nav-icon"></i> Committee Members</span></button></li>
+                    <li class="sidebar-item"><button data-module="committeeReports"><span class="nav-label"><i class="fa-solid fa-file-shield nav-icon"></i> Committee Reports</span></button></li>
+                    <li class="sidebar-item"><button data-module="infrastructure"><span class="nav-label"><i class="fa-solid fa-city nav-icon"></i> Infrastructure Management</span></button></li>
+                    <li class="sidebar-item"><button data-module="admissions"><span class="nav-label"><i class="fa-solid fa-user-graduate nav-icon"></i> Admission Enquiries</span></button></li>
+                    <li class="sidebar-item"><button data-module="contact"><span class="nav-label"><i class="fa-solid fa-envelope-open-text nav-icon"></i> Contact Enquiries</span></button></li>
+                    <li class="sidebar-item"><button data-module="alumni"><span class="nav-label"><i class="fa-solid fa-graduation-cap nav-icon"></i> Alumni Registrations</span></button></li>
+                    <li class="sidebar-item"><button data-module="alumniContent"><span class="nav-label"><i class="fa-solid fa-comments nav-icon"></i> Alumni Content</span></button></li>
+                    <li class="sidebar-item"><button data-module="feedbackResponses"><span class="nav-label"><i class="fa-solid fa-square-poll-horizontal nav-icon"></i> Feedback Responses</span></button></li>
+                    <li class="sidebar-item"><button data-module="feedbackReports"><span class="nav-label"><i class="fa-solid fa-chart-pie nav-icon"></i> Feedback Reports</span></button></li>
+                    <li class="sidebar-item"><button data-module="grievances"><span class="nav-label"><i class="fa-solid fa-shield-halved nav-icon"></i> Grievance Management</span></button></li>
+                    <li class="sidebar-item"><button data-module="policies"><span class="nav-label"><i class="fa-solid fa-book-law nav-icon"></i> Institutional Policies</span></button></li>
+                    <li class="sidebar-item"><button data-module="disclosures"><span class="nav-label"><i class="fa-solid fa-file-circle-check nav-icon"></i> Mandatory Disclosures</span></button></li>
+                    <li class="sidebar-item"><button data-module="documents"><span class="nav-label"><i class="fa-solid fa-folder-tree nav-icon"></i> Document Management</span></button></li>
+                    <li class="sidebar-item"><button data-module="users"><span class="nav-label"><i class="fa-solid fa-users-cog nav-icon"></i> Users &amp; Permissions</span></button></li>
+                    <li class="sidebar-item"><button data-module="reports"><span class="nav-label"><i class="fa-solid fa-chart-column nav-icon"></i> Institutional Reports</span></button></li>
+                    <li class="sidebar-item"><button data-module="auditLogs"><span class="nav-label"><i class="fa-solid fa-clock-rotate-left nav-icon"></i> Audit Logs</span></button></li>
+                    <li class="sidebar-item"><button id="sidebarLogoutBtn" style="color:#dc2626;"><span class="nav-label"><i class="fa-solid fa-right-from-bracket nav-icon" style="color:#dc2626;"></i> Logout</span></button></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="dashboard-main">
+            <!-- Dashboard Overview View -->
+            <section id="overviewSection">
+                <div class="naac-disclaimer-note" style="margin-top:0;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div><strong>Portal Tracking Notice:</strong> Statistics and criterion progress bars below represent internal documentation readiness inside this portal and must not be construed as an official NAAC accreditation score or grade.</div>
+                </div>
+                <div class="stats-grid" id="overviewKpiGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;">
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-building-columns"></i></div><div class="stat-details"><h3 id="kpi-departments">-</h3><p>Departments</p></div></div>
+                    <div class="stat-card"><div class="stat-icon gold"><i class="fa-solid fa-graduation-cap"></i></div><div class="stat-details"><h3 id="kpi-programmes">-</h3><p>Programmes</p></div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-chalkboard-user"></i></div><div class="stat-details"><h3 id="kpi-faculty">-</h3><p>Teaching Faculty</p></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-table-list"></i></div><div class="stat-details"><h3 id="kpi-naacMetrics">-</h3><p>NAAC Metrics</p></div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-folder-open"></i></div><div class="stat-details"><h3 id="kpi-supportingDocs">-</h3><p>Supporting Docs</p></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-check-double"></i></div><div class="stat-details"><h3 id="kpi-publishedDocs">-</h3><p>Published Docs</p></div></div>
+                    <div class="stat-card"><div class="stat-icon gold"><i class="fa-solid fa-hourglass-half"></i></div><div class="stat-details"><h3 id="kpi-pendingDocs">-</h3><p>Pending Review/Draft</p></div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-shield-halved"></i></div><div class="stat-details"><h3 id="kpi-iqacActivities">-</h3><p>IQAC Activities</p></div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-flask"></i></div><div class="stat-details"><h3 id="kpi-publications">-</h3><p>Publications</p></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-briefcase"></i></div><div class="stat-details"><h3 id="kpi-placements">-</h3><p>Students Placed</p></div></div>
+                    <div class="stat-card"><div class="stat-icon gold"><i class="fa-solid fa-user-graduate"></i></div><div class="stat-details"><h3 id="kpi-admissions">-</h3><p>Admission Enquiries</p></div></div>
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-users"></i></div><div class="stat-details"><h3 id="kpi-alumni">-</h3><p>Alumni Registered</p></div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-comments"></i></div><div class="stat-details"><h3 id="kpi-feedback">-</h3><p>Feedback Entries</p></div></div>
+                    <div class="stat-card"><div class="stat-icon gold"><i class="fa-solid fa-shield"></i></div><div class="stat-details"><h3 id="kpi-grievances">-</h3><p>Pending Grievances</p></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-calendar-days"></i></div><div class="stat-details"><h3 id="kpi-events">-</h3><p>Upcoming Events</p></div></div>
+                </div>
+                <div class="admin-charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fa-solid fa-chart-bar"></i> Internal Criterion Documentation Readiness</h3>
+                        <div id="chartCriterionProgress">Loading...</div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fa-solid fa-flask"></i> Research Publications by Department</h3>
+                        <div id="chartResearchByDept">Loading...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reportsSection" style="display:none;">
+                <div class="content-card" style="padding:1.5rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem;">
+                        <div>
+                            <h2 style="color:var(--primary);"><i class="fa-solid fa-chart-column"></i> Institutional Summary Report</h2>
+                            <p style="font-size:0.88rem;color:var(--dark-muted);">Cross-module quality, placement, feedback analytics, and grievance redressal snapshot.</p>
+                        </div>
+                        <button type="button" class="btn-primary-action" id="btnDownloadReportJson"><i class="fa-solid fa-download"></i> Export Report Summary CSV</button>
+                    </div>
+                    <div id="reportsBodyContent">Loading report...</div>
+                </div>
+            </section>
+
+            <!-- Universal CRUD Table Workspace Card -->
+            <div class="content-card" id="crudWorkspaceCard" style="display:none;">
+                <div class="card-header-bar">
+                    <div class="card-header-title">
+                        <i class="fa-solid fa-layer-group" style="color:#2563eb;"></i>
+                        <h2 id="currentModuleTitle">Module</h2>
+                    </div>
+
+                    <div class="search-filter-box">
+                        <div class="search-input-wrapper">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="searchInput" placeholder="Search entries...">
+                        </div>
+                        <select id="filterStatus" class="filter-select">
+                            <option value="">All Records</option>
+                            <option value="active">Active / Published</option>
+                            <option value="inactive">Inactive / Draft</option>
+                        </select>
+                        <button class="btn-primary-action" id="btnExportCSV" style="background:linear-gradient(135deg,#059669,#10b981);">
+                            <i class="fa-solid fa-file-excel"></i> Export CSV
+                        </button>
+                        <button class="btn-primary-action" id="btnAddNew">
+                            <i class="fa-solid fa-plus"></i> Add New
+                        </button>
+                    </div>
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table" id="dashboardTable">
+                        <thead><tr id="tableHeaderRow"><th>Loading...</th></tr></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-footer">
+                    <div id="paginationInfo">Showing 0 entries</div>
+                    <div class="pagination-controls">
+                        <button class="pagination-btn" id="btnPrevPage" disabled><i class="fa-solid fa-chevron-left"></i> Previous</button>
+                        <span id="pageIndicator" style="font-weight:600;">Page 1</span>
+                        <button class="pagination-btn" id="btnNextPage" disabled>Next <i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Universal CRUD Form Modal -->
+    <div class="admin-modal-overlay" id="crudModal">
+        <div class="admin-modal dashboard-modal-container" style="max-width:740px;">
+            <button class="admin-modal-close" id="crudModalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="admin-modal-header">
+                <h2 id="crudModalTitle">Add Record</h2>
+                <p id="crudModalSubtitle">Provide institutional details below</p>
+            </div>
+            <form id="crudForm">
+                <div class="dashboard-modal-body" style="max-height:65vh;overflow-y:auto;">
+                    <div class="dashboard-form-grid" id="crudFormFields"></div>
+                </div>
+                <div class="dashboard-modal-footer" style="margin-top:1.25rem;display:flex;justify-content:flex-end;gap:10px;">
+                    <button type="button" class="pagination-btn" id="crudModalCancel">Cancel</button>
+                    <button type="submit" class="admin-login-submit" id="crudModalSubmit" style="width:auto;padding:0.65rem 1.5rem;margin-top:0;">
+                        <i class="fa-solid fa-check"></i> Save Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Record Details / Preview Modal -->
+    <div class="admin-modal-overlay" id="viewDetailModal">
+        <div class="admin-modal dashboard-modal-container" style="max-width:680px;">
+            <button class="admin-modal-close" id="viewDetailClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+            <div class="admin-modal-header"><h2 id="viewDetailTitle">Record Details</h2></div>
+            <div class="dashboard-modal-body" id="viewDetailBody" style="max-height:65vh;overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- Confirm Delete Dialog Modal -->
+    <div class="admin-modal-overlay" id="confirmDeleteModal">
+        <div class="admin-modal" style="max-width:440px;">
+            <div class="admin-modal-header">
+                <h2 style="color:#dc2626;"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Action</h2>
+                <p id="confirmDeleteText">Are you sure you want to delete this record? This action is logged in the audit trail.</p>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:0.75rem;margin-top:1.25rem;">
+                <button type="button" class="pagination-btn" id="confirmDeleteCancel">Cancel</button>
+                <button type="button" class="admin-login-submit" id="confirmDeleteOk" style="width:auto;padding:0.6rem 1.25rem;margin:0;background:#dc2626;">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-modules.js?v=20261223-2"></script>
+    <script src="js/admin-uploads.js?v=20261223-2"></script>
+    <script src="js/admin-dashboard.js?v=20261223-2"></script>
+</body>
+</html>
